@@ -307,6 +307,20 @@ export function localeOf(language) {
   return { en: 'en-GB', fr: 'fr-FR', de: 'de-DE', es: 'es-ES' }[normalizeLanguage(language)];
 }
 
+// Formatters are built once per locale and options, then reused: each holds
+// native memory the garbage collector does not see, so one per call grows the
+// container's memory. An invalid time zone still throws (and is not cached).
+const dateFormatters = new Map();
+function dateFormatter(locale, options) {
+  const key = `${locale}|${JSON.stringify(options)}`;
+  let formatter = dateFormatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, options);
+    dateFormatters.set(key, formatter);
+  }
+  return formatter;
+}
+
 /**
  * Format a date in a language and a time zone: "Sat 29 Nov, 10:15".
  * @param {Date | string} date
@@ -317,7 +331,7 @@ export function formatDateTime(date, language, timeZone) {
     return '';
   }
   try {
-    return new Intl.DateTimeFormat(localeOf(language), {
+    return dateFormatter(localeOf(language), {
       weekday: 'short',
       day: 'numeric',
       month: 'short',
@@ -327,7 +341,7 @@ export function formatDateTime(date, language, timeZone) {
     }).format(value);
   } catch {
     // Unknown time zone in the configuration: fall back to UTC.
-    return new Intl.DateTimeFormat(localeOf(language), {
+    return dateFormatter(localeOf(language), {
       weekday: 'short',
       day: 'numeric',
       month: 'short',
@@ -350,13 +364,10 @@ export function formatDate(date, language, timeZone) {
     return '';
   }
   try {
-    return new Intl.DateTimeFormat(localeOf(language), { dateStyle: 'medium', timeZone }).format(
+    return dateFormatter(localeOf(language), { dateStyle: 'medium', timeZone }).format(value);
+  } catch {
+    return dateFormatter(localeOf(language), { dateStyle: 'medium', timeZone: 'UTC' }).format(
       value,
     );
-  } catch {
-    return new Intl.DateTimeFormat(localeOf(language), {
-      dateStyle: 'medium',
-      timeZone: 'UTC',
-    }).format(value);
   }
 }
