@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-26
+
 ### Security
 
 - Runtime dependency `ws` updated to 8.23.4 (GHSA-37g9-w4hg-h9qr: memory exhaustion through unbounded automatic pong replies).
@@ -90,7 +92,8 @@ the notes of the version's GitHub Release.
 - `SECURITY.md`, `CLAUDE.md`, CI (format, lint, tests on Node 22 and 24, Docker
   build), multi-arch image release and GitHub Releases.
 
-[Unreleased]: https://github.com/gboulvin/Gladys-IBU/compare/v1.1.2...HEAD
+[Unreleased]: https://github.com/gboulvin/Gladys-IBU/compare/v1.1.3...HEAD
+[1.1.3]: https://github.com/gboulvin/Gladys-IBU/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/gboulvin/Gladys-IBU/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/gboulvin/Gladys-IBU/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/gboulvin/Gladys-IBU/compare/v1.0.1...v1.1.0
